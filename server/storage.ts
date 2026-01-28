@@ -1,20 +1,22 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { type User, type InsertUser, type FormSubmission, type InsertFormSubmission } from "@shared/schema";
 import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
 
 export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  createFormSubmission(submission: InsertFormSubmission): Promise<FormSubmission>;
+  getFormSubmissions(): Promise<FormSubmission[]>;
+  getFormSubmission(id: string): Promise<FormSubmission | undefined>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
+  private formSubmissions: Map<string, FormSubmission>;
 
   constructor() {
     this.users = new Map();
+    this.formSubmissions = new Map();
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -32,6 +34,21 @@ export class MemStorage implements IStorage {
     const user: User = { ...insertUser, id };
     this.users.set(id, user);
     return user;
+  }
+
+  async createFormSubmission(insertSubmission: InsertFormSubmission): Promise<FormSubmission> {
+    const id = randomUUID();
+    const submission: FormSubmission = { ...insertSubmission, id };
+    this.formSubmissions.set(id, submission);
+    return submission;
+  }
+
+  async getFormSubmissions(): Promise<FormSubmission[]> {
+    return Array.from(this.formSubmissions.values());
+  }
+
+  async getFormSubmission(id: string): Promise<FormSubmission | undefined> {
+    return this.formSubmissions.get(id);
   }
 }
 
