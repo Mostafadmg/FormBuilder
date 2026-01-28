@@ -2,7 +2,17 @@
 
 ## Overview
 
-A professional multi-step subscription form application built with React and Express. Users complete a 4-step wizard to configure their subscription: personal info, plan selection, add-ons, and confirmation. The application stores form submissions in a PostgreSQL database.
+A professional multi-step subscription form application built with React and Express, featuring a marine blue theme inspired by modern design. Users complete a 4-step wizard to configure their subscription: personal info, plan selection (Arcade/Advanced/Pro), add-ons, and confirmation. The application stores form submissions in memory.
+
+## Recent Changes (January 2026)
+
+- Implemented complete 4-step subscription wizard with smooth animations
+- Marine blue color theme with Ubuntu font family
+- Full accessibility support with ARIA roles (radiogroup, radio, checkbox, switch)
+- Keyboard navigation with visible focus indicators
+- Mobile-responsive design with adaptive layouts
+- Form validation using Zod schemas
+- In-memory storage for form submissions
 
 ## User Preferences
 
